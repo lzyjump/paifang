@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生活轨迹碳排放图</title>
+    <!-- 引入 ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    <style>
+        #main {
+            width: 800px;
+            height: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="main"></div>
+    <script>
+        // 初始化 ECharts 实例
+        var myChart = echarts.init(document.getElementById('main'));
+
+        // 模拟生活轨迹碳排放数据，包含每个时间段的活动描述
+        var emissionData = [
+            {time: '08:00', activity: '开车上班', emission: 2.5, description: '驾驶私家车从家到公司，距离10公里，油耗产生的碳排放。'},
+            {time: '12:00', activity: '外卖午餐', emission: 1.2, description: '点外卖，包括食物生产、运输和包装产生的碳排放。'},
+            {time: '18:00', activity: '做饭晚餐', emission: 0.8, description: '使用天然气烹饪晚餐，天然气燃烧产生的碳排放。'},
+            {time: '20:00', activity: '看电视', emission: 0.5, description: '使用电视机，电力消耗产生的碳排放。'},
+            // 更多数据...
+        ];
+
+        // 提取时间和碳排放量数据
+        var times = emissionData.map(item => item.time);
+        var emissions = emissionData.map(item => item.emission);
+
+        // 配置项
+        var option = {
+            title: {
+                text: '生活轨迹碳排放图'
+            },
+            tooltip: {
+                trigger: 'axis',
+                formatter: function (params) {
+                    // 自定义 tooltip 内容，显示活动描述
+                    var item = emissionData[params[0].dataIndex];
+                    return `时间：${item.time}<br>活动：${item.activity}<br>碳排放量：${item.emission} kg<br>描述：${item.description}`;
+                }
+            },
+            xAxis: {
+                type: 'category',
+                data: times
+            },
+            yAxis: {
+                type: 'value',
+                name: '碳排放量(kg)'
+            },
+            series: [
+                {
+                    name: '碳排放量',
+                    type: 'line',
+                    data: emissions,
+                    markPoint: {
+                        data: [
+                            {type: 'max', name: '最大值'},
+                            {type: 'min', name: '最小值'}
+                        ]
+                    },
+                    markLine: {
+                        data: [
+                            {type: 'average', name: '平均值'}
+                        ]
+                    }
+                }
+            ]
+        };
+
+        // 使用配置项和数据显示图表
+        myChart.setOption(option);
+    </script>
+</body>
+</html>
